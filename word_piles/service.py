@@ -98,8 +98,8 @@ def read_snapshot(col, config: dict) -> Snapshot:
     days = sorted({today} | {d for h in histories.values() for d in h.days}, reverse=True)
     attempts = {}
     if config.get("_path"):
-        from .history import access, cutoff
-        _, data = access(config["_path"], cutoff(rollover, config.get("previous",3)), read=True)
+        from .history import retention_days, access, cutoff
+        _, data = access(config["_path"], cutoff(rollover, retention_days(config)), read=True)
         for eid,cid,nid,rating,_ in events:
             key = (eid,cid,rating)
             if key in data:

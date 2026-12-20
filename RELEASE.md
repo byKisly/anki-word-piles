@@ -1,13 +1,5 @@
-# Word Piles 0.2.0 · Typed answers and difficulty ranking
+# Word Piles 0.3.0 · Configurable typed answer history
 
-Download Word_Piles_0.2.0.ankiaddon, install it from Tools → Add-ons → Install from file and restart Anki. Open Word Piles → Settings → History to opt in before studying.
+Install Word_Piles_0.3.0.ankiaddon via Tools → Add-ons → Install from file and restart Anki. In Word Piles → Settings → History choose 1–365 study days including today. The old default changes to 30 days. Shorter custom settings are preserved. Reducing the period deletes older attempts on save. Recording remains opt-in.
 
-Review one day or combine a date range. Inspect local typed answers, rank recurring problems by direction and copy a prompt with four editable practice modes. Ratings still work without recording. No external API required.
-
-Скачай Word_Piles_0.2.0.ankiaddon, установи через «Инструменты → Дополнения → Установить из файла» и перезапусти Anki. До повторения включи запись в Word Piles → Настройки → История.
-
-Собирай слова за один день или период, смотри свои ответы и выбирай один из четырёх шаблонов. Рейтинг учитывает проблемы в каждом направлении отдельно. Оценки работают и без записи вводов.
-
-Installation, live review and automated tests / Установка, повторение и автотесты — Anki Desktop 25.09.4, macOS arm64. Standard typed answers only / Только штатный ввод. No mobile capture / Без записи на телефоне.
-
-[English](https://github.com/byKisly/anki-word-piles/blob/v0.2.0/README.md) · [Русский](https://github.com/byKisly/anki-word-piles/blob/v0.2.0/README.ru.md) · [Changes](https://github.com/byKisly/anki-word-piles/blob/v0.2.0/CHANGELOG.md)
+Установи Word_Piles_0.3.0.ankiaddon через «Инструменты → Дополнения → Установить из файла» и перезапусти Anki. В Word Piles → Настройки → История выбери срок от 1 до 365 учебных дней с учётом сегодняшнего. Прежнее стандартное значение заменяется на 30 дней. Более короткие настройки сохраняются. При уменьшении срока старые попытки удаляются после сохранения. Запись включается отдельно.

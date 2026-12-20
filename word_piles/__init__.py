@@ -1,4 +1,4 @@
-"""Word Piles 0.2.0 — desktop Anki add-on."""
+"""Word Piles 0.3.0 — desktop Anki add-on."""
 from aqt import mw
 from aqt.qt import QAction, QKeySequence
 
@@ -42,7 +42,7 @@ if mw is not None:
 
     gui_hooks.operation_did_execute.append(update_piles)
 
-    from .history import access, location, cutoff, capture
+    from .history import access, location, cutoff, capture, retention_days
     from aqt.qt import QTimer
     from aqt.utils import tooltip
 
@@ -60,7 +60,7 @@ if mw is not None:
         if mw.col is not None:
             try:
                 access(location(mw), cutoff(mw.col.get_preferences().scheduling.rollover,
-                                            options().get("previous", 3)))
+                                            retention_days(options())))
             except Exception as error:
                 tooltip("Word Piles: " + type(error).__name__)
 

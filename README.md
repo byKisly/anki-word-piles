@@ -1,10 +1,10 @@
-# Word Piles 0.2.0 for Anki Desktop
+# Word Piles 0.3.0 for Anki Desktop
 
 [Русский](README.ru.md) · [Changes](CHANGELOG.md)
 
 Turn today’s vocabulary reviews into a practice prompt. Inspect what you typed, spot recurring trouble in each direction and copy the result into a tutor of your choice. Word Piles makes no network requests and never changes scheduling or note fields.
 
-[**Download Word_Piles_0.2.0.ankiaddon**](https://github.com/byKisly/anki-word-piles/releases/download/v0.2.0/Word_Piles_0.2.0.ankiaddon)
+[**Download Word_Piles_0.3.0.ankiaddon**](https://github.com/byKisly/anki-word-piles/releases/download/v0.3.0/Word_Piles_0.3.0.ankiaddon)
 
 ## Do I need to type my answers?
 
@@ -37,7 +37,7 @@ Two reviewed days with only Good/Easy in that direction remove it. A lapse or Ha
 
 Recording is off by default. Standard Anki type-answer fields only. Custom text boxes and reviews on other devices cannot supply typed history. Existing reviews still contribute ratings. Undo removes the review from the next refreshed view. Its local text can remain until expiry. The latest note fields are used even if a note changed.
 
-Plaintext answers live in `word-piles.sqlite3` in the profile directory, outside the collection. Keep today plus 0–3 previous study days (default 3). Cleanup runs on profile open, periodically while active and on access. Disabling capture stops new records. Use **Clear history** to delete saved attempts immediately before removing the add-on. Copied text may include personal data. Check the preview before sharing.
+Plaintext answers live in `word-piles.sqlite3` in the profile directory, outside the collection. In Settings → History choose 1–365 study days including today (default 30). Shortening the period removes older attempts on save. The old default moves to 30 days. Shorter custom periods are preserved. Cleanup runs on profile open, periodically while active and on access. Disabling capture stops new records. Use **Clear history** to delete saved attempts immediately before removing the add-on. Copied text may include personal data. Check the preview before sharing.
 
 ## Development
 

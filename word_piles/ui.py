@@ -83,6 +83,7 @@ class SettingsDialog(QDialog):
         outer.addWidget(buttons)
 
     def result_config(self):
+        self.config.pop("previous", None)
         self.config.update({k:v.value() for k,v in self.spins.items()})
         self.config.update(language=("ru","en")[self.lang.currentIndex()], prompts=self.prompts,
                            preset=self.choice.currentIndex(),stats=self.stats.isChecked(),
@@ -104,7 +105,7 @@ class WordPilesDialog(QDialog):
         self.busy = False
         self.rows = [[], []]
         self.tables = []
-        self.setWindowTitle(self.t("Стопки слов · 0.2","Word Piles · 0.2"))
+        self.setWindowTitle(self.t("Стопки слов · 0.3","Word Piles · 0.3"))
         self.resize(1050, 650)
         root = QVBoxLayout(self)
         title = QLabel(self.t("<h2>Стопки слов</h2>","<h2>Word Piles</h2>"))
@@ -379,7 +380,7 @@ class WordPilesDialog(QDialog):
         dialog = SettingsDialog(self, self.snapshot.models, cfg)
         if dialog.exec() == QDialog.DialogCode.Accepted:
             new = dialog.result_config()
-            access(cfg["_path"],cutoff(self.snapshot.rollover,new["previous"]),enable=dialog.record.isChecked())
+            access(cfg["_path"],cutoff(self.snapshot.rollover,new["retention_days"]),enable=dialog.record.isChecked())
             mw.addonManager.writeConfig(self.package,new)
             self.preset.setCurrentIndex(new["preset"])
             if self.lang != new["language"]:

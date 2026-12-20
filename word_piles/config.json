@@ -1,5 +1,5 @@
 {
   "threshold": 3, "again_days": 2, "hard_days": 3, "window": 7, "recovery": 2,
-  "fields": {}, "language": "auto", "previous": 3, "attempts": 0, "stats": true,
+  "fields": {}, "language": "auto", "retention_days": 30, "attempts": 0, "stats": true,
   "preset": 0, "prompts": {}
 }

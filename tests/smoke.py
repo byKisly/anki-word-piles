@@ -55,6 +55,10 @@ with tempfile.TemporaryDirectory() as tmp:
             assert "yesterday-only" in w.export(w.selected_rows(),"ai",cfg)
             settings = ui.SettingsDialog(w,snap.models,w.options())
             assert settings.record.isChecked() and settings.result_config()["threshold"]==3
+            assert settings.result_config()["retention_days"] == 30
+            for days in (1, 7, 30, 365):
+                settings.spins["retention_days"].setValue(days)
+                assert settings.result_config()["retention_days"] == days
             settings.choice.setCurrentIndex(3)
             assert "_path" not in settings.result_config()
             w.show()

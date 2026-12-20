@@ -6,7 +6,7 @@ import zipfile
 
 root = Path(__file__).resolve().parent
 source = root / 'word_piles'
-output = root / 'dist/Word_Piles_0.2.0.ankiaddon'
+output = root / 'dist/Word_Piles_0.3.0.ankiaddon'
 output.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(source.iterdir()):

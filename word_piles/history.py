@@ -12,9 +12,18 @@ def location(mw):
     return Path(mw.pm.profileFolder()) / "word-piles.sqlite3"
 
 
-def cutoff(rollover, previous, now=None):
+def retention_days(config):
+    # Anki overlays saved values on the new defaults. v0.2 counted prior days only.
+    old = config.get("previous")
+    if isinstance(old, int) and 0 <= old < 3:
+        return old + 1
+    value = config.get("retention_days", 30)
+    return max(1, min(365, value)) if type(value) is int else 30
+
+
+def cutoff(rollover, days, now=None):
     today = study_day(int(time.time()*1000) if now is None else now, rollover)
-    start = datetime.fromisoformat(today) - timedelta(days=min(3, max(0, previous)))
+    start = datetime.fromisoformat(today) - timedelta(days=max(1, min(365, days)) - 1)
     return int(start.replace(hour=rollover).timestamp()*1000)
 
 
@@ -50,5 +59,5 @@ def capture(mw, reviewer, card, rating, config):
     row = mw.col.db.first("select id,ease,type from revlog where cid=? order by id desc limit 1", card.id)
     if not row or row[1] != rating or row[2] not in range(4) or abs(time.time()*1000-row[0]) > 60000:
         return
-    start = cutoff(mw.col.get_preferences().scheduling.rollover, config.get("previous",3))
+    start = cutoff(mw.col.get_preferences().scheduling.rollover, retention_days(config))
     access(location(mw), start, record=(row[0],card.id,rating,value))

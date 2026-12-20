@@ -1,7 +1,7 @@
 from aqt.qt import (QCheckBox, QComboBox, QFormLayout, QLabel, QMessageBox,
                     QPlainTextEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget)
 from .core import presets, rules, export_text
-from .history import access, cutoff
+from .history import retention_days, access, cutoff
 
 
 def setup(dialog, tabs, cfg, tr):
@@ -31,13 +31,16 @@ def setup(dialog, tabs, cfg, tr):
     form.addRow(dialog.record)
     form.addRow(QLabel(tr("Текст хранится локально без шифрования и может попасть в буфер обмена.",
                           "Plain text stored locally. Copied prompts may include answers.")))
-    spin("previous","Предыдущих дней помимо сегодняшнего","Previous days plus today",3,0,3)
+    spin("retention_days","Срок хранения в днях, включая сегодня","Days to keep, including today",retention_days(cfg),1,365)
+    dialog.spins["retention_days"].setValue(retention_days(cfg))
+    form.addRow(QLabel(tr("От 1 до 365 дней. При сокращении срока старые ответы удалятся при сохранении.",
+                          "1–365 days. Shortening the period deletes older answers when you save.")))
     size = QLabel()
     form.addRow(size)
     clear = QPushButton(tr("Очистить историю…","Clear history…"))
     form.addRow(clear)
     if path:
-        dialog.record.setChecked(access(path,cutoff(dialog.parent().snapshot.rollover,cfg.get("previous",3)))[0])
+        dialog.record.setChecked(access(path,cutoff(dialog.parent().snapshot.rollover,retention_days(cfg)))[0])
         size.setText(f"SQLite · {path.stat().st_size/1024 if path.exists() else 0:.1f} KB")
     def wipe():
         if QMessageBox.question(dialog,"Word Piles",tr("Удалить все сохранённые попытки этого профиля сейчас?",

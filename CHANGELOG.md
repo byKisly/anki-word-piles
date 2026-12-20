@@ -1,3 +1,8 @@
+# Word Piles 0.3.0
+
+- Choose 1–365 study days in Settings → History. The default is 30 including today. Shorter legacy preferences are preserved. Recording remains opt-in.
+- В настройках истории можно выбрать 1–365 учебных дней. По умолчанию 30 с учётом сегодняшнего. Более короткие прежние настройки сохраняются. Запись включается отдельно.
+
 # Word Piles 0.2.0
 
 ## English
