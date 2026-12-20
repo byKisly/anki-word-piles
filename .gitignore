@@ -8,3 +8,6 @@ __pycache__/
 meta.json
 user_files/
 /dist
+
+*.sqlite3*
+*.ankiaddon

@@ -1,60 +1,36 @@
-# Word Piles for Anki
+# Word Piles 0.2.0 for Anki Desktop
 
-Two automatically collected vocabulary lists: **words reviewed during an Anki study day** and **words that keep causing trouble**. Copy either list, translations, or a practice prompt into your preferred AI assistant.
+[Русский](README.ru.md) · [Changes](CHANGELOG.md)
 
-[Русская инструкция](README.ru.md)
+Turn today’s vocabulary reviews into a practice prompt. Inspect what you typed, spot recurring trouble in each direction and copy the result into a tutor of your choice. Word Piles makes no network requests and never changes scheduling or note fields.
 
 ## Install
 
-Download `Word_Piles_0.1.0.ankiaddon` from `dist/` (or a release when available).
-In desktop Anki, select **Tools → Add-ons → Install from file**, choose the file, then restart Anki.
+1. Download the .ankiaddon asset from [Releases](https://github.com/byKisly/anki-word-piles/releases) when available, or run `python3 build.py` from the repository and use the package in `dist/`.
+2. In Anki Desktop choose **Tools → Add-ons → Install from file**, select the package and restart. Version 0.2 uses the same package ID as 0.1. Existing custom thresholds may carry over.
+3. Open **Tools → Word Piles**. Check **Settings → General** for the language and word/meaning fields. Enable recording in **History** before your next review if you want to inspect typed answers.
 
-Open **Tools → Стопки слов…**, or **Cmd+Shift+J** on macOS / **Ctrl+Shift+J** on Windows and Linux.
-The interface is currently in Russian. This is a desktop add-on; it does not run on AnkiMobile or AnkiDroid.
+Requires Anki Desktop with Python add-ons. Automated checks used Anki 25.09.4 on macOS arm64 with offscreen Qt. No other environment or live reviewer session is verified. No API key or extra runtime library is needed.
 
-## How it works
+## Daily workflow
 
-- **Words for the day:** all notes with an actual graded answer during the selected study day, including learning and relearning.
-- **Difficult now:** a note enters after **10 Again answers in a single study day**, summed across its card directions. The threshold is configurable.
-- A difficult note leaves on a later study day when it receives at least one passing answer and **no Again answers that day**. If an Again occurs later that day, it returns.
-- An unreviewed note retains its previous status. Passing answers on the entry day do not clear it.
-- Hard counts as a passing answer. Only Again counts as a failure.
-- Sibling cards from one note are combined. Separate notes are not merged by identical text.
+- **Study days** opens on today, respecting Anki’s day boundary. Keep **Single day** or set both endpoints of an inclusive range. Reverse cards of a note share a row. Distinct notes with the same spelling remain separate. Deck selection includes subdecks and filters notes, not individual review events.
+- Select a row to inspect ratings and saved attempts. Double-click to open the note in Browse. Copy selected rows or leave everything unselected to copy the filtered list.
+- **With meanings** copies plain pairs. **Copy for AI** includes a fixed rating legend followed by the chosen editable preset and data. In **AI practice** edit, reset or preview Practice, Mistakes, Grammar and Exam. Choose all attempts, Again only or none. Statistics are optional. Settings are shared across profiles except recording consent and stored answers.
+- Shortcuts use Cmd on Mac and Ctrl elsewhere. **Cmd/Ctrl+Shift+J** opens the window, **Cmd/Ctrl+C** copies pairs and **Cmd/Ctrl+Shift+C** copies a prompt when the table has focus.
 
-Lists are reconstructed from Anki's review log, so previous reviews work immediately and undo is respected after refreshing. This is a practice queue, not a claim of permanent mastery.
-Study days use the current Anki rollover hour and the computer's local time zone. Changing those settings or the threshold recalculates the historical lists.
+## Difficult now
 
-## Copy and practice
+This tab ignores the date selector. A direction qualifies with three Again ratings in a day, Again on two days or Hard on three days within seven calendar study days. Change each threshold independently in Difficulty. Zero disables a rule. The window must cover enough days for a rule to trigger.
 
-Choose a tab, optionally select rows, then use **Копировать слова** (words), **С переводами** (with translations), or **Для нейронки** (AI practice prompt).
-Without a selection, all visible rows are copied. Search and deck filters apply.
-Cmd/Ctrl+C copies translations; Cmd/Ctrl+Shift+C copies the practice prompt. Double-click a row to open its source in Anki.
+Two reviewed days with only Good/Easy in that direction remove it. A lapse or Hard resets progress. Skipped days do nothing. The last column shows reasons and clean-day progress. At the latest problem in each active direction, count 3 points per Again and 1 per Hard in its window since the last recovery. Divide by one plus clean days and sum across active directions. Higher scores appear first. Counts cover both directions since the earliest active entry. Scores are a prioritization aid, not a memory estimate.
 
-Configure word and translation fields in **Настройки**. Common fields such as Word/Translation and Front/Back are detected automatically.
+## Local data
 
-## Privacy and compatibility
+Recording is off by default. Standard Anki type-answer fields only. Custom text boxes and reviews on other devices cannot supply typed history. Existing reviews still contribute ratings. Undo removes the review from the next refreshed view. Its local text can remain until expiry. The latest note fields are used even if a note changed.
 
-All processing is local. No API keys or network requests are used. Copying writes to the clipboard; pasting into another service is your choice.
-The add-on does not change notes, cards, tags, scheduling, or review history. It saves only its configuration.
-No collection data is included in this repository or the installation package.
-
-**Early version 0.1.0.** Tested on macOS with Anki **25.09.4**, its bundled Python 3.13 and Qt 6. Live installation and opening both lists were verified; logic and Qt clipboard/table checks were run on a collection copy. Windows/Linux and prolonged everyday use have not yet been verified.
+Plaintext answers live in `word-piles.sqlite3` in the profile directory, outside the collection. Keep today plus 0–3 previous study days (default 3). Cleanup runs on profile open, periodically while active and on access. Disabling capture stops new records. Use **Clear history** to delete saved attempts immediately before removing the add-on. Copied text may include personal data. Check the preview before sharing.
 
 ## Development
 
-No third-party dependencies are required for the pure rule tests:
-
-```sh
-python3 -m unittest discover -s tests -v
-python3 build.py
-```
-
-The integration check needs Anki's Python environment and PyQt6. Close Anki first; the script copies the provided collection to a temporary directory and operates only on that copy:
-
-```sh
-QT_QPA_PLATFORM=offscreen /path/to/anki/python tests/integration_check.py --collection /path/to/collection.anki2
-```
-
-Code was created with OpenAI Codex assistance. Issues and reproducible examples are welcome. Do not attach your full collection or private vocabulary data to a public issue.
-
-Licensed under MIT.
+Run `python3 -m unittest discover -s tests` and use Anki’s Python for `tests/smoke.py` (temporary synthetic collection). Build with `python3 build.py`. The archive contains only explicitly listed runtime files, documentation and license.

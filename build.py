@@ -6,21 +6,19 @@ import zipfile
 
 root = Path(__file__).resolve().parent
 source = root / 'word_piles'
-output = root / 'dist/Word_Piles_0.1.0.ankiaddon'
+output = root / 'dist/Word_Piles_0.2.0.ankiaddon'
 output.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(source.iterdir()):
-        if not path.is_file() or path.suffix not in {'.py', '.json', '.md'}:
+        if path.name not in {"__init__.py","core.py","history.py","service.py","settings.py","ui.py","config.md","config.json","manifest.json"}:
             continue
         if path.suffix == '.py':
             ast.parse(path.read_text())
         if path.suffix == '.json':
             json.loads(path.read_text())
         archive.write(path, path.name)
-    for name in ('README.md', 'README.ru.md', 'LICENSE'):
+    for name in ('README.md', 'README.ru.md', 'CHANGELOG.md', 'LICENSE'):
         archive.write(root / name, name)
-    for path in sorted((root / 'tests').glob('*.py')):
-        archive.write(path, 'tests/' + path.name)
 with zipfile.ZipFile(output) as archive:
     assert archive.testzip() is None
     assert {'__init__.py', 'manifest.json'} <= set(archive.namelist())
