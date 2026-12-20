@@ -18,7 +18,7 @@ For example, if you typed *confident* for *convincing*, the exported prompt can 
 2. In Anki Desktop choose **Tools → Add-ons → Install from file**, select the package and restart. Version 0.2 uses the same package ID as 0.1. Existing custom thresholds may carry over.
 3. Open **Tools → Word Piles**. Check **Settings → General** for the language and word/meaning fields. Enable recording in **History** before your next review if you want to inspect typed answers.
 
-Requires Anki Desktop with Python add-ons. Automated checks used Anki 25.09.4 on macOS arm64 with offscreen Qt. Installation, live review in both directions, clipboard export and undo were also tested on this setup. Other environments remain untested. No API key or extra runtime library is needed.
+Requires Anki Desktop with Python add-ons. Automated checks used Anki 25.09.4 on macOS arm64 with offscreen Qt. The 0.3.0 upgrade was verified in Anki with recording enabled and 30-day retention. Live reviews in both directions, clipboard export and undo were tested with 0.2.0. Other environments remain untested. No API key or extra runtime library is needed.
 
 ## Daily workflow
 
