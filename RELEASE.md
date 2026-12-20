@@ -8,6 +8,6 @@ Review one day or combine a date range. Inspect local typed answers, rank recurr
 
 Собирай слова за один день или период, смотри свои ответы и выбирай один из четырёх шаблонов. Рейтинг учитывает проблемы в каждом направлении отдельно. Оценки работают и без записи вводов.
 
-Automated checks only / Только автоматические проверки — Anki Desktop 25.09.4, macOS arm64. Standard typed answers only / Только штатный ввод. No mobile capture / Без записи на телефоне.
+Installation, live review and automated tests / Установка, повторение и автотесты — Anki Desktop 25.09.4, macOS arm64. Standard typed answers only / Только штатный ввод. No mobile capture / Без записи на телефоне.
 
-[English](README.md) · [Русский](README.ru.md) · [Changes](CHANGELOG.md)
+[English](https://github.com/byKisly/anki-word-piles/blob/v0.2.0/README.md) · [Русский](https://github.com/byKisly/anki-word-piles/blob/v0.2.0/README.ru.md) · [Changes](https://github.com/byKisly/anki-word-piles/blob/v0.2.0/CHANGELOG.md)

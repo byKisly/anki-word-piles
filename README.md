@@ -4,13 +4,21 @@
 
 Turn today’s vocabulary reviews into a practice prompt. Inspect what you typed, spot recurring trouble in each direction and copy the result into a tutor of your choice. Word Piles makes no network requests and never changes scheduling or note fields.
 
+[**Download Word_Piles_0.2.0.ankiaddon**](https://github.com/byKisly/anki-word-piles/releases/download/v0.2.0/Word_Piles_0.2.0.ankiaddon)
+
+## Do I need to type my answers?
+
+**No.** If you press Space to reveal a card and then rate it, you get daily lists, difficulty ranking and practice prompts. With Anki’s built-in `{{type:Field}}` input you can also save what you typed. No special deck is required.
+
+For example, if you typed *confident* for *convincing*, the exported prompt can include the attempt and your rating. Paste it into your preferred AI chat to practise the difference. Nothing is sent automatically.
+
 ## Install
 
-1. Download the .ankiaddon asset from [Releases](https://github.com/byKisly/anki-word-piles/releases) when available, or run `python3 build.py` from the repository and use the package in `dist/`.
+1. Download the .ankiaddon asset from [Releases](https://github.com/byKisly/anki-word-piles/releases), or run `python3 build.py` from the repository and use the package in `dist/`.
 2. In Anki Desktop choose **Tools → Add-ons → Install from file**, select the package and restart. Version 0.2 uses the same package ID as 0.1. Existing custom thresholds may carry over.
 3. Open **Tools → Word Piles**. Check **Settings → General** for the language and word/meaning fields. Enable recording in **History** before your next review if you want to inspect typed answers.
 
-Requires Anki Desktop with Python add-ons. Automated checks used Anki 25.09.4 on macOS arm64 with offscreen Qt. No other environment or live reviewer session is verified. No API key or extra runtime library is needed.
+Requires Anki Desktop with Python add-ons. Automated checks used Anki 25.09.4 on macOS arm64 with offscreen Qt. Installation, live review in both directions, clipboard export and undo were also tested on this setup. Other environments remain untested. No API key or extra runtime library is needed.
 
 ## Daily workflow
 
